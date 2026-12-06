@@ -25,14 +25,14 @@ If one is taken, use another free port in `.env` (`HTTP_PORT=` / `MONGO_PORT=`) 
 From your computer:
 ```bash
 rsync -av --exclude node_modules --exclude .next --exclude .env --exclude '__pycache__' \
-  ~/Videos/shiva-Ganesh/  root@SERVER_IP:/root/shiva-Ganesh/
+  ~/Videos/shiva-Ganesh/  root@SERVER_IP:/Projects/shiva-Ganesh/
 ```
 (or copy `shivaganesh-deploy.tgz` and run `tar xzf shivaganesh-deploy.tgz` on the server)
 
 ## 3. Create the production `.env` (on the server)
 
 ```bash
-cd /root/shiva-Ganesh
+cd /Projects/shiva-Ganesh
 bash deploy/make-prod-env.sh dtaoofficial.com/shiva admin@gmail.com   # site at dtaoofficial.com/shiva
 #   or: bash deploy/make-prod-env.sh YOUR-DOMAIN.com admin@gmail.com   # site at a domain's root
 nano .env          # fill in MAIL_PASSWORD= (support@dtaoofficial.online mailbox password)
@@ -105,7 +105,7 @@ HTTPS is required: login cookies are marked *Secure* in production.
 
 ```bash
 crontab -e
-30 2 * * *  /root/shiva-Ganesh/deploy/backup-mongo.sh >> /var/log/shivaganesh-backup.log 2>&1
+30 2 * * *  /Projects/shiva-Ganesh/deploy/backup-mongo.sh >> /var/log/shivaganesh-backup.log 2>&1
 ```
 This keeps 14 days of database and photo backups in `/root/backups/shivaganesh`.
 

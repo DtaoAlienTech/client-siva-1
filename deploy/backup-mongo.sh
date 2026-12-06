@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Daily backup of the shop database + uploaded photos. Keeps 14 days.
-# crontab -e   →   30 2 * * *  /root/shiva-Ganesh/deploy/backup-mongo.sh >> /var/log/shivaganesh-backup.log 2>&1
+# crontab -e   →   30 2 * * *  /Projects/shiva-Ganesh/deploy/backup-mongo.sh >> /var/log/shivaganesh-backup.log 2>&1
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DEST=/root/backups/shivaganesh; mkdir -p "$DEST"; TS=$(date +%F_%H%M)

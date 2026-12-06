@@ -71,10 +71,12 @@ export default function Navbar() {
           <button className="ic" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
           </button>
+          {ordering && (
           <Link href={user ? "/account" : "/login"} className={`ic${user ? " nav-user" : ""}`} aria-label={user ? `My account (${firstName})` : "Login"}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
             {user && <span className="nav-uname">{firstName}</span>}
           </Link>
+          )}
           {ordering && (
           <Link href="/cart" className="ic" aria-label={`Cart, ${cart.count} items`}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
@@ -104,7 +106,7 @@ export default function Navbar() {
           {NAV_LINKS.map((l) => (
             <li key={l.href}><Link href={l.href} className={isActive(pathname, l.href) ? "active" : ""}>{l.label}</Link></li>
           ))}
-          <li><Link href={user ? "/account" : "/login"} className={pathname === "/account" || pathname === "/login" ? "active" : ""}>{user ? `My account (${firstName})` : "Login / Sign up"}</Link></li>
+          {ordering && <li><Link href={user ? "/account" : "/login"} className={pathname === "/account" || pathname === "/login" ? "active" : ""}>{user ? `My account (${firstName})` : "Login / Sign up"}</Link></li>}
         </ul>
       </div>
     </nav>

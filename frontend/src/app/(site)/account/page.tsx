@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getSettings } from "@/lib/server-api";
 import AccountView from "@/components/AccountView";
 
 export const metadata: Metadata = { title: "My Account", robots: { index: false, follow: false } };
 
-export default function AccountPage() {
+export default async function AccountPage() {
+  // accounts are only needed for ordering; in browse-only mode (no emails) send visitors to the shop
+  if (!(await getSettings()).ordering_enabled) redirect("/products");
   return (
     <section className="section" style={{ paddingTop: "3rem" }}>
       <div className="container">
