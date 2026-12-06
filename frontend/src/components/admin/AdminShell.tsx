@@ -29,6 +29,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   const refreshStats = useCallback(() => {
     adminApi<AdminStats>("/stats").then(setStats).catch(() => {});
@@ -46,9 +47,20 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }, [isLogin, router, refreshStats, pathname]);
 
   useEffect(() => setOpen(false), [pathname]);
+  // never leave an empty screen: after a while, say so and offer a reload
+  useEffect(() => {
+    if (ready) return;
+    const t = setTimeout(() => setSlow(true), 8000);
+    return () => clearTimeout(t);
+  }, [ready]);
 
   if (isLogin) return <>{children}</>;
-  if (!ready || !admin) return <div className="ad-empty">Loading…</div>;
+  if (!ready || !admin) return (
+    <div className="ad-empty" role="status">
+      {slow ? <>The admin panel is taking long to load. <button className="ad-btn" onClick={() => window.location.reload()}>Reload</button></>
+            : "Loading admin panel…"}
+    </div>
+  );
 
   const logout = async () => {
     await adminApi("/logout", { method: "POST" }).catch(() => {});
@@ -61,13 +73,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     <AdminCtx.Provider value={{ admin, stats, refreshStats }}>
       <div className="ad">
         <aside className={`ad-side${open ? " open" : ""}`}>
-          <Link href="/admin" className="ad-brand"><b>Shiva Ganesh</b><small>Admin panel</small></Link>
+          <Link prefetch href="/admin" className="ad-brand"><b>Shiva Ganesh</b><small>Admin panel</small></Link>
           <nav className="ad-nav" aria-label="Admin">
             {NAV.map((n) => {
               const on = n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href);
               const b = badge(n.href);
               return (
-                <Link key={n.href} href={n.href} className={on ? "on" : ""}>
+                <Link prefetch key={n.href} href={n.href} className={on ? "on" : ""}>
                   {n.label}{b ? <span className="ad-pill">{b}</span> : null}
                 </Link>
               );

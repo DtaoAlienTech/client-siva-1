@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                   <p className="pd-label">SIZE</p>
                   <div className="opts">
                     {p.variants.map((v) => (
-                      <Link key={v.slug} href={`/products/${v.slug}`} scroll={false}
+                      <Link prefetch key={v.slug} href={`/products/${v.slug}`} scroll={false}
                             className={`opt${v.current ? " on" : ""}${v.in_stock ? "" : " off"}`}
                             aria-current={v.current ? "true" : undefined}>
                         {weightLabel(v.weight_grams).replace(" ", "")} · {inr(v.price)}

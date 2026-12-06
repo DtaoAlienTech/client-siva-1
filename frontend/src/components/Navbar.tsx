@@ -57,14 +57,14 @@ export default function Navbar() {
   return (
     <nav className="nav" id="nav" ref={navRef} aria-label="Main">
       <div className="nav-in">
-        <Link href="/" className="logo" aria-label="Shiva Ganesh Karpuram — home">
+        <Link prefetch href="/" className="logo" aria-label="Shiva Ganesh Karpuram — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase("/images/logo-mark.png")} alt="" className="logo-mk" width={44} height={44} />
           <div className="logo-tx"><span className="logo-n">SHIVA GANESH</span><span className="logo-s">KARPURAM</span></div>
         </Link>
         <ul className="nav-lks">
           {NAV_LINKS.map((l) => (
-            <li key={l.href}><Link href={l.href} className={isActive(pathname, l.href) ? "active" : ""}>{l.label}</Link></li>
+            <li key={l.href}><Link prefetch href={l.href} className={isActive(pathname, l.href) ? "active" : ""}>{l.label}</Link></li>
           ))}
         </ul>
         <div className="nav-ac">
@@ -72,13 +72,13 @@ export default function Navbar() {
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
           </button>
           {ordering && (
-          <Link href={user ? "/account" : "/login"} className={`ic${user ? " nav-user" : ""}`} aria-label={user ? `My account (${firstName})` : "Login"}>
+          <Link prefetch href={user ? "/account" : "/login"} className={`ic${user ? " nav-user" : ""}`} aria-label={user ? `My account (${firstName})` : "Login"}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
             {user && <span className="nav-uname">{firstName}</span>}
           </Link>
           )}
           {ordering && (
-          <Link href="/cart" className="ic" aria-label={`Cart, ${cart.count} items`}>
+          <Link prefetch href="/cart" className="ic" aria-label={`Cart, ${cart.count} items`}>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
             <span className="cbadge">{cart.count > 99 ? "99" : cart.count}</span>
           </Link>
@@ -104,9 +104,9 @@ export default function Navbar() {
       <div className={`mnav${menuOpen ? " open" : ""}`}>
         <ul>
           {NAV_LINKS.map((l) => (
-            <li key={l.href}><Link href={l.href} className={isActive(pathname, l.href) ? "active" : ""}>{l.label}</Link></li>
+            <li key={l.href}><Link prefetch href={l.href} className={isActive(pathname, l.href) ? "active" : ""}>{l.label}</Link></li>
           ))}
-          {ordering && <li><Link href={user ? "/account" : "/login"} className={pathname === "/account" || pathname === "/login" ? "active" : ""}>{user ? `My account (${firstName})` : "Login / Sign up"}</Link></li>}
+          {ordering && <li><Link prefetch href={user ? "/account" : "/login"} className={pathname === "/account" || pathname === "/login" ? "active" : ""}>{user ? `My account (${firstName})` : "Login / Sign up"}</Link></li>}
         </ul>
       </div>
     </nav>

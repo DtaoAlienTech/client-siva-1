@@ -16,8 +16,8 @@ export function Hero({ fromPrice }: { fromPrice: number }) {
           <h1 className="h-title">A little flame.<br />A deeper<br />connection.</h1>
           <p className="h-desc">Bring purity to your space and meaning to every ritual. Discover camphor, in its most beautiful form.</p>
           <div className="h-btns">
-            <Link href="/products" className="btn-d">Shop the collection <ArrowRight /></Link>
-            <Link href="/about" className="btn-lk">Explore our story ↗</Link>
+            <Link prefetch href="/products" className="btn-d">Shop the collection <ArrowRight /></Link>
+            <Link prefetch href="/about" className="btn-lk">Explore our story ↗</Link>
           </div>
           {fromPrice > 0 && (
             <div className="h-pr">
@@ -72,7 +72,7 @@ export function Categories({ categories }: { categories: Category[] }) {
         <div className="cat-grid">
           {categories.map((c, i) => (
             // prototype shows the middle card pre-selected (gold border)
-            <Link key={c.slug} href={`/products?category=${c.slug}`}
+            <Link prefetch key={c.slug} href={`/products?category=${c.slug}`}
                   className={`cat-card${i === 1 ? " sel" : ""} fade d${(i % 3) + 1}`}>
               <div className="cat-img"><ProductImage src={c.image} alt={c.name} /></div>
               <div className="cat-info">

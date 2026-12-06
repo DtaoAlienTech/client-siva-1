@@ -36,9 +36,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
             <p className="s-sub">Handcrafted camphor — choose your size, choose your form.</p>
           </div>
           <nav className="ftabs" aria-label="Filter by category">
-            <Link href="/products" className={`opt${!active && !cleanQ ? " on" : ""}`}>All</Link>
+            <Link prefetch href="/products" className={`opt${!active && !cleanQ ? " on" : ""}`}>All</Link>
             {categories.map((c) => (
-              <Link key={c.slug} href={`/products?category=${c.slug}`} className={`opt${active === c.slug ? " on" : ""}`}>
+              <Link prefetch key={c.slug} href={`/products?category=${c.slug}`} className={`opt${active === c.slug ? " on" : ""}`}>
                 {c.name.replace(/^\w/, (ch) => ch.toUpperCase())}
               </Link>
             ))}
@@ -58,7 +58,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
           ) : (
             <div className="empty">
               <p>No products found{cleanQ ? ` for “${cleanQ}”` : ""}.</p>
-              <Link href="/products" className="btn-d">View all products</Link>
+              <Link prefetch href="/products" className="btn-d">View all products</Link>
             </div>
           )}
         </div>
