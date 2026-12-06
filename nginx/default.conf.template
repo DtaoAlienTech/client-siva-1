@@ -1,0 +1,66 @@
+# Template: the nginx image runs envsubst on it at start (only ${BASE_PATH}, see docker-compose.yml)
+# Re-resolve container addresses (Docker DNS) so a rebuilt backend/frontend is found
+# again without restarting nginx. Using variables in proxy_pass is what enables this.
+resolver 127.0.0.11 valid=10s ipv6=off;
+
+# Keep https when the server's own reverse proxy terminates TLS in front of us
+map $http_x_forwarded_proto $fwd_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+
+server {
+    listen 80;
+    server_name _;
+
+    server_tokens off;
+
+    # Real visitor IP: trust X-Forwarded-For only when it comes from the host / Docker networks
+    # (the server's reverse proxy). real_ip_recursive skips our own hops and anything spoofed before them.
+    set_real_ip_from 127.0.0.1;
+    set_real_ip_from 172.16.0.0/12;
+    set_real_ip_from 192.168.0.0/16;
+    set_real_ip_from 10.0.0.0/8;
+    real_ip_header X-Forwarded-For;
+    real_ip_recursive on;
+    client_max_body_size 10m;
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript image/svg+xml application/xml;
+    gzip_min_length 1024;
+
+    # Security headers
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=()" always;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host              $host;
+    proxy_set_header X-Real-IP         $remote_addr;
+    proxy_set_header X-Forwarded-For   $remote_addr;
+    proxy_set_header X-Forwarded-Proto $fwd_proto;
+
+    # ${BASE_PATH} is filled in when the container starts (from .env, e.g. /shiva; empty = domain root).
+    # Admin-uploaded product images (served directly by nginx)
+    location ${BASE_PATH}/uploads/ {
+        alias /srv/uploads/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # API → FastAPI
+    location ${BASE_PATH}/api/ {
+        set $backend_host backend:8000;
+        rewrite ^${BASE_PATH}(/api/.*)$ $1 break;     # FastAPI always lives at /api (after "set": break stops later sets)
+        proxy_pass http://$backend_host;
+    }
+
+    # Everything else → Next.js (built with the same base path, so it expects the prefix)
+    location / {
+        set $frontend_host frontend:3000;
+        proxy_pass http://$frontend_host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}

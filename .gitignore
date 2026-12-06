@@ -1,0 +1,17 @@
+# secrets
+.env
+!.env.example
+
+# node / next
+frontend/node_modules/
+frontend/.next/
+*.tsbuildinfo
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
